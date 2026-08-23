@@ -1,8 +1,8 @@
 # Quant Toolkit
 
-A Cowork plugin for building, validating, and operating quant-trading strategies on prediction markets. Nine skills covering the full loop from idea to live trading, plus runnable Python that backs each one.
+A Claude plugin (Cowork or Claude Code) for building, validating, and operating quant-trading strategies on prediction markets. Nine skills covering the full loop from idea to live trading, plus runnable Python behind them.
 
-Distilled from operating a live Kalshi weather-market bot for six months — the [GEO demo repo](https://github.com/apeabody007/GEO-The-Kalshi-Weather-Bot-DEMO) is the concrete bot this toolkit was abstracted from. This repo is the venue-agnostic framework: bring your own model and your own exchange.
+Distilled from operating a live Kalshi weather-market bot for six months. The [GEO demo repo](https://github.com/apeabody007/GEO-The-Kalshi-Weather-Bot-DEMO) is the concrete bot this toolkit was abstracted from. This repo is the venue-agnostic framework: bring your own model and your own exchange.
 
 ## What's in it
 
@@ -20,12 +20,12 @@ Distilled from operating a live Kalshi weather-market bot for six months — the
 
 Each skill ships with:
 
-- A `SKILL.md` that Claude reads when you ask about the topic — it guides reasoning, surfaces failure modes, and tells Claude how to respond.
-- A runnable Python script (under `scripts/`) — drop-in helpers you can call from your strategy code or run as one-off CLIs.
+- A `SKILL.md` that Claude reads when you ask about the topic. It guides reasoning, surfaces failure modes, and tells Claude how to respond.
+- A runnable Python script under `scripts/`: drop-in helpers you can call from your strategy code or run as one-off CLIs. The pre-flight checklist is the one exception, since it is procedure rather than math.
 
 ## Why this exists
 
-Most retail quant tutorials stop at "here's the Kelly formula" or "here's how to run a backtest." That's the easy half. The hard half — the half this toolkit is built around — is everything that goes wrong between the formula and a live, sized order:
+Most retail quant tutorials stop at "here's the Kelly formula" or "here's how to run a backtest." That's the easy half. The hard half, the half this toolkit is built around, is everything that goes wrong between the formula and a live, sized order:
 
 - A model that looks well-calibrated on average is wildly miscalibrated on one side (YES vs NO, favorite vs longshot).
 - A backtest that ignores maker-vs-taker fees overstates ROI by 5–15 percentage points.
@@ -42,7 +42,7 @@ Once installed, the skills load automatically when you ask Claude relevant quest
 - "Is my model calibrated?" → triggers `calibration-audit`.
 - "Run a backtest on this strategy" → triggers `backtest-runner`.
 - "Where am I losing money?" → triggers `pnl-attribution`.
-- "I'm about to go live — pre-flight" → triggers `pre-flight-checklist`.
+- "I'm about to go live, run pre-flight" → triggers `pre-flight-checklist`.
 
 You can also reach the scripts directly if you'd rather work in code:
 
@@ -52,9 +52,23 @@ python skills/calibration-audit/scripts/calibration_audit.py --csv predictions.c
 python skills/pnl-attribution/scripts/attribute.py --db trades.sqlite --since 2026-01-01
 ```
 
+The first of those, a 62% model against a 48-cent contract on a $1,000 bankroll, prints this:
+
+```
+  Raw Kelly fraction:           +0.2692
+  After edge discount:          +0.2308
+  After 0.25 multiplier:    +0.0577
+  Final fraction (post-caps):   +0.0200
+  Dollar stake:                 $19.68
+  Contract count:               41
+  Binding constraint:           per-trade cap
+```
+
+Full Kelly says 27% of the bankroll. The sizer says $19.68, and tells you which rule did it.
+
 ## What this plugin assumes you have
 
-- A model that produces a probability for each contract you might trade. The plugin doesn't include a model — bring your own.
+- A model that produces a probability for each contract you might trade. The plugin doesn't include a model. Bring your own.
 - An exchange to trade on (the plugin is venue-agnostic; see [`CONNECTORS.md`](CONNECTORS.md)).
 - A trade ledger (CSV or SQLite) for the attribution and drawdown skills.
 
@@ -74,17 +88,16 @@ python skills/pnl-attribution/scripts/attribute.py --db trades.sqlite --since 20
 
 ## Installation
 
-Drop the `.plugin` file into Cowork's plugin install dialog. Claude will scan the skills and load them on demand.
-
 ```bash
-# or install from this repo manually:
-git clone https://github.com/apeabody007/quant-toolkit.git
-# then point Cowork at the cloned directory
+git clone https://github.com/apeabody007/Quant-toolkit.git
+claude --plugin-dir ./Quant-toolkit
 ```
+
+In Cowork, add the cloned directory as a plugin instead. Either way Claude scans the skills and loads them on demand.
 
 ## See also
 
-- [GEO — The Kalshi Weather Bot (demo)](https://github.com/apeabody007/GEO-The-Kalshi-Weather-Bot-DEMO) — the live trading bot this toolkit was distilled from. Frozen snapshot for portfolio purposes; not actively developed in public.
+- [GEO: The Kalshi Weather Bot (demo)](https://github.com/apeabody007/GEO-The-Kalshi-Weather-Bot-DEMO), the live trading bot this toolkit was distilled from. Frozen snapshot for portfolio purposes; not actively developed in public.
 
 ## License
 
