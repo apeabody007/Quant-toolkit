@@ -95,6 +95,22 @@ claude --plugin-dir ./Quant-toolkit
 
 In Cowork, add the cloned directory as a plugin instead. Either way Claude scans the skills and loads them on demand.
 
+## Tests
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+66 cases over the maths, standard library only, nothing to install. They cover
+the Kelly fraction and every guardrail that can bind a stake, the maker quote
+and the books it refuses to quote into, the Brier decomposition, the
+high-water mark and the drawdown verdict, and the Wilson interval behind the
+hit rates. CI runs them on Linux and macOS on every push, then checks that
+every script can still print its own help.
+
+`platt_fit.py` is left out: it needs numpy and scipy, and the point of the
+suite is that it runs anywhere with nothing installed.
+
 ## See also
 
 - [GEO: The Kalshi Weather Bot (demo)](https://github.com/apeabody007/GEO-The-Kalshi-Weather-Bot-DEMO), the live trading bot this toolkit was distilled from. Frozen snapshot for portfolio purposes; not actively developed in public.

@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: python3 --version
+
+      # Standard library only, so there is nothing to install and the maths
+      # is checked on both platforms a user might run the plugin from.
+      - name: Tests
+        run: python3 -m unittest discover -s tests -v
+
+      # The scripts are the plugin's interface. If one cannot even print its
+      # own help, the skill that calls it is broken.
+      - name: Every script answers --help
+        run: |
+          for script in skills/*/scripts/*.py; do
+            case "$script" in
+              *platt_fit.py) echo "skip $script (needs numpy and scipy)"; continue ;;
+            esac
+            python3 "$script" --help > /dev/null || { echo "FAILED: $script"; exit 1; }
+            echo "ok $script"
+          done
