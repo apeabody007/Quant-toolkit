@@ -2,7 +2,7 @@
 
 A Claude plugin (Cowork or Claude Code) for building, validating, and operating quant-trading strategies on prediction markets. Nine skills covering the full loop from idea to live trading, plus runnable Python behind them.
 
-Distilled from seven weeks of running a Kalshi weather-market bot with real money, 483 settled trades. The [GEO demo repo](https://github.com/apeabody007/GEO-The-Kalshi-Weather-Bot-DEMO) is the concrete bot this toolkit was abstracted from. This repo is the venue-agnostic framework: bring your own model and your own exchange.
+Distilled from seven weeks of running a Kalshi weather-market bot with real money, 483 settled trades. The [GEO demo repo](https://github.com/apeabody007/geo-demo) is the concrete bot this toolkit was abstracted from. This repo is the venue-agnostic framework: bring your own model and your own exchange.
 
 ## What's in it
 
@@ -113,7 +113,7 @@ suite is that it runs anywhere with nothing installed.
 
 ## See also
 
-- [GEO: The Kalshi Weather Bot (demo)](https://github.com/apeabody007/GEO-The-Kalshi-Weather-Bot-DEMO), the live trading bot this toolkit was distilled from. Frozen snapshot for portfolio purposes; not actively developed in public.
+- [GEO: The Kalshi Weather Bot (demo)](https://github.com/apeabody007/geo-demo), the live trading bot this toolkit was distilled from. Frozen snapshot for portfolio purposes; not actively developed in public.
 
 ## License
 
